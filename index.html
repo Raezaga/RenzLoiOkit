@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Renz Loi Okit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .nebula-bg {
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .floating { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="nebula-bg text-white font-sans">
+
+    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center bg-transparent backdrop-blur-md">
+        <h1 class="text-2xl font-bold tracking-tighter">RLO<span class="text-blue-400">.</span></h1>
+        <div class="space-x-8 hidden md:flex">
+            <a href="#home" class="hover:text-blue-400 transition">Home</a>
+            <a href="#work" class="hover:text-blue-400 transition">Work</a>
+            <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+        </div>
+        <a href="path-to-your-cv.pdf" download class="px-5 py-2 border border-blue-400 rounded-full hover:bg-blue-400 transition">Download CV</a>
+    </nav>
+
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center text-center px-4">
+        <div class="floating">
+            <h2 class="text-5xl md:text-8xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+                FULL STACK<br>DEVELOPER
+            </h2>
+        </div>
+        <p class="text-gray-400 max-w-lg text-lg mb-8">Building modern, efficient, and visually appealing systems with a touch of digital magic.</p>
+        <div class="flex gap-4">
+            <button class="bg-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">View Projects</button>
+            <button class="glass-card px-8 py-3 rounded-lg font-semibold">Let's Talk</button>
+        </div>
+    </section>
+
+    <section id="work" class="py-20 px-6">
+        <h3 class="text-3xl font-bold mb-12 text-center">Featured Systems</h3>
+        <div class="relative overflow-hidden group">
+            <div id="carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-10">
+                <div class="snap-center shrink-0 w-[300px] md:w-[450px] glass-card p-6 rounded-3xl">
+                    <div class="h-48 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-blue-500 to-purple-600 opacity-50"></div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Review Management System</h4>
+                    <p class="text-sm text-gray-400 mb-4">A high-performance system utilizing REST APIs and MySQL for seamless data flow.</p>
+                    <div class="flex gap-2">
+                        <span class="text-xs bg-blue-900/50 px-3 py-1 rounded-full border border-blue-500/30">PHP</span>
+                        <span class="text-xs bg-blue-900/50 px-3 py-1 rounded-full border border-blue-500/30">Tailwind</span>
+                    </div>
+                </div>
+                <div class="snap-center shrink-0 w-[300px] md:w-[450px] glass-card p-6 rounded-3xl">
+                    <div class="h-48 bg-gray-800 rounded-xl mb-4 overflow-hidden">
+                        <div class="w-full h-full bg-gradient-to-br from-green-500 to-blue-600 opacity-50"></div>
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">Dynamic Web Portfolio</h4>
+                    <p class="text-sm text-gray-400 mb-4">Responsive multi-page experience optimized for speed and visual storytelling.</p>
+                    <div class="flex gap-2">
+                        <span class="text-xs bg-blue-900/50 px-3 py-1 rounded-full border border-blue-500/30">JavaScript</span>
+                        <span class="text-xs bg-blue-900/50 px-3 py-1 rounded-full border border-blue-500/30">MySQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-black/20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h3 class="text-4xl font-bold mb-6">Ready to build something legendary?</h3>
+            <div class="glass-card p-8 rounded-3xl">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                    <input type="text" placeholder="Name" class="bg-white/5 border border-white/10 p-3 rounded-lg outline-none focus:border-blue-500">
+                    <input type="text" placeholder="Company" class="bg-white/5 border border-white/10 p-3 rounded-lg outline-none focus:border-blue-500">
+                    <textarea placeholder="Your Review or Message" class="md:col-span-2 bg-white/5 border border-white/10 p-3 rounded-lg h-32 outline-none focus:border-blue-500"></textarea>
+                    <button class="md:col-span-2 bg-gradient-to-r from-blue-500 to-purple-600 py-3 rounded-lg font-bold hover:opacity-90 transition">Send Transmission</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="p-10 text-center text-gray-500 text-sm">
+        &copy; 2026 Renz Loi Okit. Built for the modern web.
+    </footer>
+
+</body>
+</html>
